@@ -20,10 +20,14 @@ const SWcol = SWkr !== null && SWkr < 0 ? new Color("#ff5c5c") : new Color("#3dd
 // Varsler slått av 27.10.2026
 if (config.widgetFamily && config.widgetFamily.startsWith("accessory")) {
   const a = new ListWidget(); a.url = APP;
+  const circ = config.widgetFamily === "accessoryCircular";
+  if (circ) a.addAccessoryWidgetBackground = true;
+  a.addSpacer();
   const p = a.addText(f(r,3));
-  p.font = Font.boldSystemFont(34);
+  p.font = Font.boldSystemFont(circ ? 18 : 34);
   p.minimumScaleFactor = 0.5;
-  const rf = a.addText("Ref " + f(BR,2) + "  " + (r>=BR?"+":"−") + f(Math.abs(r/BR-1)*100,1) + " %"); rf.font = Font.systemFont(13); rf.minimumScaleFactor = 0.6;
+  p.centerAlignText();
+  a.addSpacer();
   a.refreshAfterDate = new Date(Date.now() + 5*60*1000);
   Script.setWidget(a); Script.complete(); return;
 }
